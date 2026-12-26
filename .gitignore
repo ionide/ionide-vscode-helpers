@@ -56,4 +56,5 @@ release
 .ionide/
 vscode.proposed.d.ts
 .fake
+/build.fsx.lock
 .yarn

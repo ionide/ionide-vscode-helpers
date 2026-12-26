@@ -1,5 +1,6 @@
 // ts2fable 0.0.0
 namespace Fable.Import
+
 open System
 open Fable.Core
 open Fable.Core.JS
@@ -10,7 +11,7 @@ module rec LanguageServer =
 
     // type Error = System.Exception
 
-// ts2fable 0.0.0
+    // ts2fable 0.0.0
     module Client =
 
         type Message = obj
@@ -44,17 +45,18 @@ module rec LanguageServer =
         type SelectionRangeProviderMiddleware = obj
         type TextDocumentFeatureStatic = obj
 
-        type [<RequireQualifiedAccess>] ErrorAction =
+        type ErrorAction =
             | Continue = 1
             | Shutdown = 2
 
-        type [<RequireQualifiedAccess>] CloseAction =
+        type CloseAction =
             | DoNotRestart = 1
             | Restart = 2
 
         /// A pluggable error handler that is invoked when the connection is either
         /// producing errors or got closed.
-        type [<AllowNullLiteral>] ErrorHandler =
+        [<AllowNullLiteral>]
+        type ErrorHandler =
             /// <summary>An error has occurred while writing or reading from the connection.</summary>
             /// <param name="error">- the error received</param>
             /// <param name="message">- the message to be delivered to the server if know.</param>
@@ -65,11 +67,14 @@ module rec LanguageServer =
             abstract closed: unit -> CloseAction
 
         /// A handler that is invoked when the initialization of the server failed.
-        type [<AllowNullLiteral>] InitializationFailedHandler =
+        [<AllowNullLiteral>]
+        type InitializationFailedHandler =
             /// <param name="error">The error returned from the server</param>
-            [<Emit "$0($1...)">] abstract Invoke: error: U3<ResponseError, Exception, obj option> -> bool
+            [<Emit "$0($1...)">]
+            abstract Invoke: error: U3<ResponseError, Exception, obj option> -> bool
 
-        type [<AllowNullLiteral>] SynchronizeOptions =
+        [<AllowNullLiteral>]
+        type SynchronizeOptions =
             /// The configuration sections to synchronize. Pushing settings from the
             /// client to the server is deprecated in favour of the new pull model
             /// that allows servers to query settings scoped on resources. In this
@@ -78,16 +83,17 @@ module rec LanguageServer =
             abstract configurationSection: U2<string, ResizeArray<string>> option with get, set
             abstract fileEvents: U2<FileSystemWatcher, ResizeArray<FileSystemWatcher>> option with get, set
 
-        type [<RequireQualifiedAccess>] RevealOutputChannelOn =
+        type RevealOutputChannelOn =
             | Info = 1
             | Warn = 2
             | Error = 3
             | Never = 4
 
-        type [<AllowNullLiteral>] Middleware =
-            interface end
+        [<AllowNullLiteral>]
+        type Middleware = interface end
 
-        type [<AllowNullLiteral>] LanguageClientOptions =
+        [<AllowNullLiteral>]
+        type LanguageClientOptions =
             abstract documentSelector: DocumentSelector option with get, set
             abstract synchronize: SynchronizeOptions option with get, set
             abstract diagnosticCollectionName: string option with get, set
@@ -103,22 +109,25 @@ module rec LanguageServer =
             abstract errorHandler: ErrorHandler option with get, set
             abstract middleware: Middleware option with get, set
 
-        type [<RequireQualifiedAccess>] State =
+        type State =
             | Stopped = 1
             | Starting = 3
             | Running = 2
 
-        type [<AllowNullLiteral>] StateChangeEvent =
+        [<AllowNullLiteral>]
+        type StateChangeEvent =
             abstract oldState: State with get, set
             abstract newState: State with get, set
 
-        type [<AllowNullLiteral>] RegistrationData<'T> =
+        [<AllowNullLiteral>]
+        type RegistrationData<'T> =
             abstract id: string with get, set
             abstract registerOptions: 'T with get, set
 
         /// A static feature. A static feature can't be dynamically activate via the
         /// server. It is wired during the initialize sequence.
-        type [<AllowNullLiteral>] StaticFeature =
+        [<AllowNullLiteral>]
+        type StaticFeature =
             /// Called to fill the initialize params.
             abstract fillInitializeParams: (InitializeParams -> unit) option with get, set
             /// <summary>Called to fill in the client capabilities this feature implements.</summary>
@@ -133,7 +142,8 @@ module rec LanguageServer =
             /// May be `undefined` if the client was created without a selector.</param>
             abstract initialize: capabilities: ServerCapabilities * documentSelector: DocumentSelector option -> unit
 
-        type [<AllowNullLiteral>] DynamicFeature<'T> =
+        [<AllowNullLiteral>]
+        type DynamicFeature<'T> =
             /// The message for which this features support dynamic activation / registration.
             abstract messages: U2<RPCMessageType, ResizeArray<RPCMessageType>> with get, set
             /// Called to fill the initialize params.
@@ -161,17 +171,20 @@ module rec LanguageServer =
             abstract dispose: unit -> unit
 
 
-        type [<AllowNullLiteral>] MessageTransports =
+        [<AllowNullLiteral>]
+        type MessageTransports =
             abstract reader: MessageReader with get, set
             abstract writer: MessageWriter with get, set
             abstract detached: bool option with get, set
 
         module MessageTransports =
 
-            type [<AllowNullLiteral>] IExports =
+            [<AllowNullLiteral>]
+            type IExports =
                 abstract is: value: obj option -> bool
 
-        type [<AllowNullLiteral>] BaseLanguageClient =
+        [<AllowNullLiteral>]
+        type BaseLanguageClient =
             abstract initializeResult: InitializeResult option
             abstract sendRequest: ``type``: RequestType0 * ?token: CancellationToken -> Promise<'R>
             abstract sendRequest: ``type``: RequestType * ``params``: 'P * ?token: CancellationToken -> Promise<'R>
@@ -209,82 +222,111 @@ module rec LanguageServer =
             abstract logFailedRequest: ``type``: RPCMessageType * error: obj option -> unit
 
 
-    type [<AllowNullLiteral>] ExecutableOptions =
+    [<AllowNullLiteral>]
+    type ExecutableOptions =
         abstract cwd: string option with get, set
         abstract stdio: U2<string, ResizeArray<string>> option with get, set
         abstract env: obj option with get, set
         abstract detached: bool option with get, set
         abstract shell: bool option with get, set
 
-    type [<AllowNullLiteral>] Executable =
+    [<AllowNullLiteral>]
+    type Executable =
         abstract command: string with get, set
         abstract args: ResizeArray<string> option with get, set
         abstract options: ExecutableOptions option with get, set
 
-    type [<AllowNullLiteral>] ForkOptions =
+    [<AllowNullLiteral>]
+    type ForkOptions =
         abstract cwd: string option with get, set
         abstract env: obj option with get, set
         abstract encoding: string option with get, set
         abstract execArgv: ResizeArray<string> option with get, set
 
-    type [<RequireQualifiedAccess>] TransportKind =
+    type TransportKind =
         | Stdio = 0
         | Ipc = 1
         | Pipe = 2
         | Socket = 3
 
-    type [<AllowNullLiteral>] SocketTransport =
+    [<AllowNullLiteral>]
+    type SocketTransport =
         abstract kind: TransportKind with get, set
         abstract port: float with get, set
 
-    type Transport =
-        U2<TransportKind, SocketTransport>
+    type Transport = U2<TransportKind, SocketTransport>
 
-    type [<AllowNullLiteral>] NodeModule =
+    [<AllowNullLiteral>]
+    type NodeModule =
         abstract ``module``: string with get, set
         abstract transport: Transport option with get, set
         abstract args: ResizeArray<string> option with get, set
         abstract runtime: string option with get, set
         abstract options: ForkOptions option with get, set
 
-    type [<AllowNullLiteral>] StreamInfo =
+    [<AllowNullLiteral>]
+    type StreamInfo =
         abstract writer: obj with get, set
         abstract reader: obj with get, set
         abstract detached: bool option with get, set
 
-    type [<AllowNullLiteral>] ChildProcessInfo =
+    [<AllowNullLiteral>]
+    type ChildProcessInfo =
         abstract ``process``: ChildProcess with get, set
         abstract detached: bool with get, set
 
     type ServerOptions =
-        U5<Executable, {| run: Executable; debug: Executable |}, {| run: NodeModule; debug: NodeModule |}, NodeModule, (unit -> Promise<U4<ChildProcess, StreamInfo, Client.MessageTransports, ChildProcessInfo>>)>
+        U5<
+            Executable,
+            {| run: Executable; debug: Executable |},
+            {| run: NodeModule; debug: NodeModule |},
+            NodeModule,
+            (unit -> Promise<U4<ChildProcess, StreamInfo, Client.MessageTransports, ChildProcessInfo>>)
+         >
 
-    type [<AllowNullLiteral>] [<Import("LanguageClient","vscode-languageclient")>] LanguageClient(id: string, name: string, serverOptions: ServerOptions, clientOptions: Client.LanguageClientOptions, forceDebug: bool) =
+    [<AllowNullLiteral>]
+    [<Import("LanguageClient", "vscode-languageclient")>]
+    type LanguageClient
+        (
+            id: string,
+            name: string,
+            serverOptions: ServerOptions,
+            clientOptions: Client.LanguageClientOptions,
+            forceDebug: bool
+        ) =
         //Inharited from BaseClient
         member __.initializeResult: Client.InitializeResult option = jsNative
-        member __.sendRequest<'P, 'R>(``type``: Client.RequestType, ``params``: 'P, ?token: CancellationToken) : Promise<'R>  = jsNative
-        member __.onRequest(``type``: Client.RequestType, handler: Client.RequestHandler) : unit  = jsNative
-        member __.sendNotification(``type``: Client.NotificationType, ?``params``: 'P) : unit  = jsNative
-        member __.onNotification(``type``: Client.NotificationType, handler: Client.NotificationHandler<'a>): unit  = jsNative
-        member __.onNotification(``method``: string, handler: Client.NotificationHandler<'a>): unit  = jsNative
-        member __.clientOptions: Client.LanguageClientOptions  = jsNative
-        member __.onTelemetry: Event<obj option>  = jsNative
-        member __.onDidChangeState: Event<Client.StateChangeEvent>  = jsNative
-        member __.outputChannel: OutputChannel  = jsNative
-        member __.traceOutputChannel: OutputChannel  = jsNative
+
+        member __.sendRequest<'P, 'R>
+            (``type``: Client.RequestType, ``params``: 'P, ?token: CancellationToken)
+            : Promise<'R> =
+            jsNative
+
+        member __.onRequest(``type``: Client.RequestType, handler: Client.RequestHandler) : unit = jsNative
+        member __.sendNotification(``type``: Client.NotificationType, ?``params``: 'P) : unit = jsNative
+
+        member __.onNotification(``type``: Client.NotificationType, handler: Client.NotificationHandler<'a>) : unit =
+            jsNative
+
+        member __.onNotification(``method``: string, handler: Client.NotificationHandler<'a>) : unit = jsNative
+        member __.clientOptions: Client.LanguageClientOptions = jsNative
+        member __.onTelemetry: Event<obj option> = jsNative
+        member __.onDidChangeState: Event<Client.StateChangeEvent> = jsNative
+        member __.outputChannel: OutputChannel = jsNative
+        member __.traceOutputChannel: OutputChannel = jsNative
         member __.diagnostics: DiagnosticCollection option = jsNative
-        member __.createDefaultErrorHandler(): Client.ErrorHandler = jsNative
-        member __.info(message: string, ?data: obj): unit = jsNative
-        member __.warn(message: string, ?data: obj): unit = jsNative
-        member __.error(message: string, ?data: obj): unit = jsNative
-        member __.needsStart(): bool = jsNative
-        member __.needsStop(): bool = jsNative
+        member __.createDefaultErrorHandler() : Client.ErrorHandler = jsNative
+        member __.info(message: string, ?data: obj) : unit = jsNative
+        member __.warn(message: string, ?data: obj) : unit = jsNative
+        member __.error(message: string, ?data: obj) : unit = jsNative
+        member __.needsStart() : bool = jsNative
+        member __.needsStop() : bool = jsNative
         member __.start() : Promise<unit> = jsNative
-        member __.logFailedRequest(``type``: Client.RPCMessageType, error: obj option): unit = jsNative
+        member __.logFailedRequest(``type``: Client.RPCMessageType, error: obj option) : unit = jsNative
 
         //LanguageClient
-        member __.stop(): Promise<unit> = jsNative
-        member __.handleConnectionClosed(): unit = jsNative
-        member __.createMessageTransports(encoding: string): Promise<Client.MessageTransports> = jsNative
-        member __.registerProposedFeatures(): unit = jsNative
-        member __.registerBuiltinFeatures(): unit = jsNative
+        member __.stop() : Promise<unit> = jsNative
+        member __.handleConnectionClosed() : unit = jsNative
+        member __.createMessageTransports(encoding: string) : Promise<Client.MessageTransports> = jsNative
+        member __.registerProposedFeatures() : unit = jsNative
+        member __.registerBuiltinFeatures() : unit = jsNative
